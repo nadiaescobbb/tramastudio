@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { waLink } from "@/data/projects";
 
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/hola@heytrama.com";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/tramapriv@gmail.com";
 
 // Opciones de servicios alineadas exactamente con los 5 servicios del estudio (ServicesStack.tsx)
 const SERVICES_OPTIONS = [

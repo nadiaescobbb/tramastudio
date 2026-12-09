@@ -42,11 +42,11 @@ export const Footer = ({ showIntro = true }: FooterProps) => {
               </h2>
               <div className="pt-4">
                 <a
-                  href="mailto:hola@heytrama.com"
-                  aria-label="Enviar correo directo a hola@heytrama.com"
+                  href="mailto:tramapriv@gmail.com"
+                  aria-label="Enviar correo directo a tramapriv@gmail.com"
                   className="group inline-flex items-center gap-3 font-sans text-2xl font-medium text-white transition-colors hover:text-white sm:text-3xl"
                 >
-                  <span>hola@heytrama.com</span>
+                  <span>tramapriv@gmail.com</span>
                   <ArrowUpRight className="h-7 w-7 text-[hsl(var(--editorial-accent))] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </a>
               </div>
@@ -130,8 +130,8 @@ export const Footer = ({ showIntro = true }: FooterProps) => {
             </span>
             <ul className="space-y-2.5 text-[15px] leading-relaxed font-medium md:text-base">
               <li>
-                <a href="mailto:hola@heytrama.com" className="text-white/90 hover:text-white transition-colors">
-                  Email directo: hola@heytrama.com
+                <a href="mailto:tramapriv@gmail.com" className="text-white/90 hover:text-white transition-colors">
+                  Email directo: tramapriv@gmail.com
                 </a>
               </li>
               <li>
