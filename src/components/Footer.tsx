@@ -1,13 +1,17 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { waLink } from "@/data/projects";
 import { Logo } from "@/components/Logo";
 
 interface FooterProps {
   showIntro?: boolean;
+  editorialHome?: boolean;
 }
 
-export const Footer = ({ showIntro = true }: FooterProps) => {
+export const Footer = ({
+  showIntro = true,
+  editorialHome = false,
+}: FooterProps) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const year = new Date().getFullYear();
@@ -28,38 +32,49 @@ export const Footer = ({ showIntro = true }: FooterProps) => {
 
   return (
     /* Footer completo de HeyTrama en ambiente oscuro tokenizado con bg-foreground con letras blancas y marca en mayúsculas */
-    <footer className="bg-[#050505] text-white pt-20 md:pt-28 pb-12 overflow-hidden">
+    <footer
+      className={`${editorialHome ? "heytrama-visual-scope bg-[var(--heytrama-charcoal)] text-[var(--heytrama-bone)]" : "bg-[#050505] text-white"} pt-20 md:pt-28 pb-12 overflow-hidden`}
+    >
       <div className="container-trama">
         <Link to="/" className="mb-12 inline-flex items-center gap-3 text-white" aria-label="HeyTrama, inicio">
           <Logo size={32} alt="Isotipo de HeyTrama" />
           <span className="font-heading text-2xl">HeyTrama</span>
         </Link>
         {showIntro && (
-          <div className="grid grid-cols-12 items-start gap-8 pb-16 lg:gap-12 md:pb-24">
-            <div className="col-span-12 space-y-6 lg:col-span-7">
-              <h2 className="max-w-2xl font-heading text-3xl font-normal leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                ¿Tenés un proyecto o una necesidad de negocio en mente?
-              </h2>
-              <div className="pt-4">
-                <a
-                  href="mailto:tramapriv@gmail.com"
-                  aria-label="Enviar correo directo a tramapriv@gmail.com"
-                  className="group inline-flex items-center gap-3 font-sans text-2xl font-medium text-white transition-colors hover:text-white sm:text-3xl"
-                >
-                  <span>tramapriv@gmail.com</span>
-                  <ArrowUpRight className="h-7 w-7 text-[hsl(var(--editorial-accent))] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </a>
-              </div>
-            </div>
-            <div className="col-span-12 space-y-4 lg:col-span-5 lg:pt-4">
-              <span className="block font-mono text-[15px] font-medium uppercase tracking-[0.01em] text-white/70 md:text-sm">
-                Estudio de producto y software
-              </span>
-              <p className="max-w-md font-sans text-[15px] font-normal leading-relaxed text-white/80 sm:text-base">
-                Diseñamos y desarrollamos aplicaciones, plataformas y software a medida para convertir ideas y necesidades de negocio en productos digitales que funcionan.
+          editorialHome ? (
+            <div className="max-w-3xl pb-16 md:pb-24">
+              <p className="font-sans text-lg leading-relaxed text-white/80">
+                Un estudio independiente de diseño y desarrollo web. Trabajo
+                directamente con vos para entender qué necesitás, diseñar una
+                solución y convertirla en un proyecto funcionando.
               </p>
             </div>
-          </div>
+          ) : (
+            <div className="grid grid-cols-12 items-start gap-8 pb-16 lg:gap-12 md:pb-24">
+              <div className="col-span-12 space-y-6 lg:col-span-7">
+                <h2 className="max-w-2xl font-heading text-3xl font-normal leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                  ¿Tenés un proyecto o una necesidad de negocio en mente?
+                </h2>
+                <div className="pt-4">
+                  <a
+                    href="mailto:tramapriv@gmail.com"
+                    aria-label="Enviar correo directo a tramapriv@gmail.com"
+                    className="group inline-flex items-center gap-3 font-sans text-2xl font-medium text-white transition-colors hover:text-white sm:text-3xl"
+                  >
+                    <span>tramapriv@gmail.com</span>
+                  </a>
+                </div>
+              </div>
+              <div className="col-span-12 space-y-4 lg:col-span-5 lg:pt-4">
+                <span className="block font-mono text-[15px] font-medium uppercase tracking-[0.01em] text-white/70 md:text-sm">
+                  Estudio de producto y software
+                </span>
+                <p className="max-w-md font-sans text-[15px] font-normal leading-relaxed text-white/80 sm:text-base">
+                  Diseñamos y desarrollamos aplicaciones, plataformas y software a medida para convertir ideas y necesidades de negocio en productos digitales que funcionan.
+                </p>
+              </div>
+            </div>
+          )
         )}
 
         {/* Bloque Medio: Navegación organizada en 4 columnas en texto blanco */}
@@ -115,11 +130,21 @@ export const Footer = ({ showIntro = true }: FooterProps) => {
               Servicios
             </span>
             <ul className="space-y-2.5 text-[15px] leading-relaxed font-medium text-white/80 md:text-base">
-              <li>Sitios web y landing pages</li>
-              <li>Rediseño de sitios</li>
-              <li>Programación de interfaces</li>
-              <li>Apps, catálogos y herramientas internas</li>
-              <li>Estrategia y MVP</li>
+              {editorialHome ? (
+                <>
+                  <li>Presencia Web y Consultas de Clientes</li>
+                  <li>Productos Digitales y Sistemas a Medida</li>
+                  <li>Definición y Diseño previo al desarrollo</li>
+                </>
+              ) : (
+                <>
+                  <li>Sitios web y landing pages</li>
+                  <li>Rediseño de sitios</li>
+                  <li>Programación de interfaces</li>
+                  <li>Apps, catálogos y herramientas internas</li>
+                  <li>Estrategia y MVP</li>
+                </>
+              )}
             </ul>
           </div>
 
@@ -161,7 +186,7 @@ export const Footer = ({ showIntro = true }: FooterProps) => {
                   aria-label="Instagram de HeyTrama"
                   className="text-white/90 hover:text-white transition-colors inline-flex items-center gap-1"
                 >
-                  Instagram ↗
+                  Instagram
                 </a>
               </li>
             </ul>
@@ -181,7 +206,7 @@ export const Footer = ({ showIntro = true }: FooterProps) => {
               className="inline-flex items-center gap-1 text-white hover:text-white transition-colors cursor-pointer"
             >
               <span>Scroll top</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUp aria-hidden="true" className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>

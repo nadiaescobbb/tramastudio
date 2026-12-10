@@ -6,6 +6,7 @@ describe("setSeo", () => {
     document.head.innerHTML = `
       <title>HeyTrama</title>
       <meta name="description" content="default" />
+      <meta name="robots" content="index,follow" />
       <link rel="canonical" href="/" />
       <meta property="og:title" content="og:default" />
       <meta property="og:description" content="og:default" />
@@ -13,6 +14,11 @@ describe("setSeo", () => {
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="default" />
       <meta property="og:image" content="og:default" />
+      <meta property="og:image:alt" content="default" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content="default" />
+      <meta name="twitter:description" content="default" />
+      <meta name="twitter:image" content="default" />
     `;
   });
 
@@ -28,6 +34,36 @@ describe("setSeo", () => {
     expect(
       document.querySelector('meta[name="description"]')?.getAttribute("content"),
     ).toBe("Custom description");
+  });
+
+  it("sets indexable robots and social card metadata", () => {
+    setSeo({ title: "Projects", description: "Project descriptions", path: "/proyectos" });
+
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe(
+      "index,follow",
+    );
+    expect(document.querySelector('meta[name="twitter:title"]')?.getAttribute("content")).toBe(
+      "Projects",
+    );
+    expect(document.querySelector('meta[name="twitter:description"]')?.getAttribute("content")).toBe(
+      "Project descriptions",
+    );
+  });
+
+  it("marks not-found pages as noindex", () => {
+    setSeo({
+      title: "Not found",
+      description: "Missing page",
+      path: "/missing",
+      noindex: true,
+    });
+
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe(
+      "noindex,follow",
+    );
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
+      "https://www.heytrama.com/missing",
+    );
   });
 
   it("sets canonical URL", () => {

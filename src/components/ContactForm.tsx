@@ -1,6 +1,6 @@
 
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { waLink } from "@/data/projects";
 
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/tramapriv@gmail.com";
@@ -8,18 +8,23 @@ const FORM_ENDPOINT = "https://formsubmit.co/ajax/tramapriv@gmail.com";
 // Opciones de servicios alineadas con ServicesStack.tsx
 const SERVICES_OPTIONS = [
   "Sitios web y landing pages",
-  "Rediseño de sitios",
+  "Tiendas y catálogos online",
+  "Rediseño de sitios web",
   "Programación de interfaces",
-  "Apps, catálogos y herramientas internas",
-  "Estrategia y MVP (primera versión)",
+  "Aplicaciones y herramientas internas",
+  "Productos digitales a medida",
+  "Definición de proyectos",
+  "Diseño de interfaces y prototipos",
+  "Mantenimiento y mejoras",
   "No estoy seguro todavía",
 ];
 
 const BUDGET_OPTIONS = [
-  "USD 350–550",
-  "USD 550–850",
-  "USD 850–1.500",
-  "Más de USD 1.500",
+  "Hasta USD 250",
+  "USD 251–400",
+  "USD 401–600",
+  "USD 601–1.000",
+  "Más de USD 1.000",
   "Necesito orientación",
 ];
 
@@ -106,7 +111,7 @@ export const ContactForm = () => {
         aria-live="polite"
         className="text-center space-y-4 py-10 bg-transparent p-4"
       >
-        <div className="w-12 h-12 rounded-full bg-foreground text-background flex items-center justify-center mx-auto text-xl font-medium shadow-md">
+        <div className="w-12 h-12 rounded-full bg-foreground text-background flex items-center justify-center mx-auto text-xl font-medium">
           <Check className="w-6 h-6" />
         </div>
 
@@ -133,7 +138,7 @@ export const ContactForm = () => {
             htmlFor="contact-name"
             className="font-sans text-micro uppercase text-foreground font-medium block"
           >
-            Nombre completo *
+            Nombre y apellido *
           </label>
 
           <input
@@ -145,7 +150,7 @@ export const ContactForm = () => {
             required
             autoComplete="name"
             placeholder="Tu nombre y apellido"
-            className="w-full rounded-md border border-border bg-background/70 px-3 py-2.5 text-[15px] font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-[hsl(var(--editorial-accent))] focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
+            className="w-full rounded-md border border-border bg-background/70 px-3 py-2.5 text-[15px] font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
           />
         </div>
 
@@ -167,7 +172,7 @@ export const ContactForm = () => {
               required
               autoComplete="email"
               placeholder="tu@email.com"
-              className="w-full rounded-md border border-border bg-background/70 px-3 py-2.5 text-[15px] font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-[hsl(var(--editorial-accent))] focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
+              className="w-full rounded-md border border-border bg-background/70 px-3 py-2.5 text-[15px] font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
             />
           </div>
 
@@ -187,7 +192,7 @@ export const ContactForm = () => {
               onChange={(e) => setWhatsapp(e.target.value)}
               autoComplete="tel"
               placeholder="+54 9 ..."
-              className="w-full rounded-md border border-border bg-background/70 px-3 py-2.5 text-[15px] font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-[hsl(var(--editorial-accent))] focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
+              className="w-full rounded-md border border-border bg-background/70 px-3 py-2.5 text-[15px] font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
             />
           </div>
         </div>
@@ -196,7 +201,7 @@ export const ContactForm = () => {
       {/* Tipo de servicio */}
       <fieldset className="space-y-3">
         <legend className="font-sans text-micro uppercase text-foreground font-medium">
-          ¿Qué querés construir? *
+          ¿Qué necesitás? *
         </legend>
 
         <div className="flex flex-wrap gap-2">
@@ -216,10 +221,10 @@ export const ContactForm = () => {
                 />
 
                 <span
-                  className={`inline-flex rounded-full border px-3.5 py-1.5 font-sans text-tag font-medium transition-all duration-300 ease-out peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[hsl(var(--editorial-accent))] ${
+                  className={`inline-flex rounded-full border px-3.5 py-1.5 font-sans text-tag font-medium transition-all duration-300 ease-out peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground ${
                     isSelected
-                      ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                      : "border-border bg-background text-foreground hover:-translate-y-0.5 hover:border-foreground hover:text-foreground"
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-background text-foreground hover:border-foreground hover:text-foreground"
                   }`}
                 >
                   {item}
@@ -233,7 +238,7 @@ export const ContactForm = () => {
       {/* Presupuesto estimado */}
       <fieldset className="space-y-3">
         <legend className="font-sans text-micro uppercase text-foreground font-medium">
-          Presupuesto estimado *
+          Presupuesto estimado
         </legend>
 
         <div className="flex flex-wrap gap-2">
@@ -248,15 +253,14 @@ export const ContactForm = () => {
                   value={item}
                   checked={isSelected}
                   onChange={() => setBudget(item)}
-                  required
                   className="peer sr-only"
                 />
 
                 <span
-                  className={`inline-flex rounded-full border px-3.5 py-1.5 font-sans text-tag font-medium transition-all duration-300 ease-out peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[hsl(var(--editorial-accent))] ${
+                  className={`inline-flex rounded-full border px-3.5 py-1.5 font-sans text-tag font-medium transition-all duration-300 ease-out peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground ${
                     isSelected
-                      ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                      : "border-border bg-background text-foreground hover:-translate-y-0.5 hover:border-foreground hover:text-foreground"
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-background text-foreground hover:border-foreground hover:text-foreground"
                   }`}
                 >
                   {item}
@@ -273,7 +277,7 @@ export const ContactForm = () => {
           htmlFor="contact-message"
           className="font-sans text-micro uppercase text-foreground font-medium block"
         >
-          Contanos qué necesitás *
+          ¿Qué necesitás resolver? *
         </label>
 
         <textarea
@@ -291,8 +295,8 @@ export const ContactForm = () => {
           required
           minLength={10}
           maxLength={2000}
-          placeholder="Contanos qué proyecto tenés en mente, qué necesitás resolver o qué te gustaría mejorar..."
-          className="w-full resize-none rounded-md border border-border bg-background/70 px-3 py-2.5 text-[15px] font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-[hsl(var(--editorial-accent))] focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
+          placeholder="Contame qué hace tu negocio, qué proyecto tenés en mente o qué te gustaría mejorar. No hace falta que tengas todo definido."
+          className="w-full resize-none rounded-md border border-border bg-background/70 px-3 py-2.5 text-[15px] font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
         />
 
         <p className="text-xs text-muted-foreground text-right font-sans">
@@ -306,7 +310,7 @@ export const ContactForm = () => {
           <p
             role="alert"
             aria-live="assertive"
-            className="text-[15px] md:text-sm text-[hsl(var(--editorial-accent))] font-sans font-medium"
+            className="border-l-2 border-foreground pl-3 text-[15px] md:text-sm text-foreground font-sans font-medium"
           >
             {error}
           </p>
@@ -315,9 +319,9 @@ export const ContactForm = () => {
             href={whatsappMessage}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[15px] md:text-sm font-sans font-medium underline text-foreground hover:text-[hsl(var(--editorial-accent))] transition-colors"
+            className="inline-flex items-center gap-1.5 text-[15px] md:text-sm font-sans font-medium underline text-foreground hover:text-[var(--heytrama-neutral-600)] transition-colors"
           >
-            <span>Enviar directamente por WhatsApp ↗</span>
+            <span>Enviar directamente por WhatsApp</span>
           </a>
         </div>
       )}
@@ -327,15 +331,11 @@ export const ContactForm = () => {
         type="submit"
         disabled={isSubmitting}
         aria-busy={isSubmitting}
-        className="btn-primary-trama group w-full justify-center py-3.5 font-sans text-btn font-medium disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn-primary-trama group w-full justify-center px-5 py-3.5 font-sans text-btn font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-4 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-60"
       >
         <span>
           {isSubmitting ? "Enviando..." : "Enviar mi proyecto"}
         </span>
-
-        <div className="btn-icon-wrapper">
-          <ArrowUpRight className="h-4 w-4" />
-        </div>
       </button>
     </form>
   );

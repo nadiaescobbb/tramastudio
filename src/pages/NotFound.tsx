@@ -3,11 +3,19 @@ import { useEffect } from "react";
 
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { setSeo } from "@/lib/seo";
 
 const NotFound = () => {
   const location = useLocation();
 
   useEffect(() => {
+    setSeo({
+      title: "Página no encontrada — HeyTrama",
+      description: "La página que buscás no existe o ya no está disponible.",
+      path: location.pathname,
+      noindex: true,
+    });
+
     console.error(
       "404 Error: User attempted to access non-existent route:",
       location.pathname

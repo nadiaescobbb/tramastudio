@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowLeft, Menu, X } from "lucide-react";
 import { waLink } from "@/data/projects";
 import { Logo } from "./Logo";
 
@@ -131,17 +131,26 @@ export const Nav = ({ variant = "default" }: NavProps) => {
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-[100] flex justify-between items-center p-4 md:p-6 pointer-events-none">
+      <header className="fixed top-0 inset-x-0 z-[100] flex justify-between items-center p-6 pointer-events-none">
         <div className="pointer-events-auto flex items-center gap-2">
           <Link
             to="/"
-            className={`nav-brand-pill static pointer-events-auto flex items-center gap-2.5 ${navPillClasses} ${
+            className={`nav-brand-pill static pointer-events-auto flex items-center ${
               isDark ? "nav-pill-dark" : ""
             }`}
             onClick={() => closeMenu()}
           >
-            <Logo size={32} />
-            <span>HeyTrama</span>
+            <Logo size={36} />
+            <span className="nav-brand-label">
+              <svg
+                viewBox="0 0 128 40"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d="M 2 6 C 7 6 9 13 6 20 C 3 27 8 34 2 34 L 18 35 C 44 37 86 38 112 34 C 122 32 126 26 126 19 C 126 11 120 4 109 4 C 78 4 38 5 2 6 Z" />
+              </svg>
+              <span>HeyTrama</span>
+            </span>
           </Link>
           {!isHome && (
             <button
@@ -161,11 +170,21 @@ export const Nav = ({ variant = "default" }: NavProps) => {
         </div>
 
         <nav
-          className={`nav-menu-pill static flex items-center pointer-events-auto ${navPillClasses} ${
+          className={`nav-menu-pill nav-puzzle-surface relative flex items-center pointer-events-auto ${navPillClasses} ${
             isDark ? "nav-pill-dark" : ""
           } ${isOpen ? "open" : ""}`}
           aria-label="Navegación principal"
         >
+          <svg
+            className="nav-puzzle-outline hidden lg:block"
+            viewBox="0 0 760 52"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M 26 2 L 545 2 Q 553 2 548.4 6 A 28 28 0 0 0 548.4 46 Q 553 50 545 50 L 26 50 A 24 24 0 0 1 26 2 Z" />
+            <path d="M 568 2 L 734 2 A 24 24 0 0 1 734 50 L 568 50 A 24 24 0 0 1 568 2 Z" />
+          </svg>
+
           <div className="hidden items-center gap-2 md:flex">
             {NAV_LINKS.map(({ label, to, isHash }) =>
               isHash ? (
@@ -197,7 +216,6 @@ export const Nav = ({ variant = "default" }: NavProps) => {
             className={`nav-menu-cta group ${!isScrolled && isHome ? "unscrolled" : ""}`}
           >
             <span>Contar mi proyecto</span>
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
 
           <button
@@ -210,62 +228,61 @@ export const Nav = ({ variant = "default" }: NavProps) => {
             aria-controls="mobile-navigation"
           >
             {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            <span>Menú</span>
           </button>
 
-          {isOpen && (
-            <div
-              id="mobile-navigation"
-              ref={overlayRef}
-              role="dialog"
-              aria-modal="true"
-              aria-label="Menú de navegación"
-              className={`absolute left-4 right-4 top-[calc(100%+0.75rem)] w-auto max-w-sm rounded-[1.75rem] border p-8 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-2xl md:hidden ${
-                isDark
-                  ? "border-white/10 bg-neutral-950/95 text-white"
-                  : "border-black/10 bg-white/95"
-              }`}
-            >
-              {NAV_LINKS.map(({ label, to, isHash }, index) =>
-                isHash ? (
-                  <a
-                    key={label}
-                    ref={index === 0 ? firstLinkRef : undefined}
-                    href={to}
-                    onClick={(event) => handleHashClick(event, to)}
-                    className="mobile-overlay-link"
-                    style={{ transitionDelay: `${100 + index * 100}ms` }}
-                  >
-                    {label}
-                  </a>
-                ) : (
-                  <Link
-                    key={label}
-                    ref={index === 0 ? firstLinkRef : undefined}
-                    to={to}
-                    onClick={() => closeMenu()}
-                    className="mobile-overlay-link"
-                    style={{ transitionDelay: `${100 + index * 100}ms` }}
-                  >
-                    {label}
-                  </Link>
-                )
-              )}
-              <div className="mt-8 border-t border-border pt-8">
-                <a
-                  href={waLink(WHATSAPP_MESSAGE)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary-trama group w-full justify-center"
-                >
-                  <span>Contar mi proyecto</span>
-                  <div className="btn-icon-wrapper">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </div>
-                </a>
-              </div>
-            </div>
-          )}
         </nav>
+
+        {isOpen && (
+          <div
+            id="mobile-navigation"
+            ref={overlayRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menú de navegación"
+            className={`mobile-nav-panel open pointer-events-auto fixed left-6 right-6 top-24 w-auto max-w-none rounded-[1.75rem] border p-6 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-2xl md:hidden ${
+              isDark
+                ? "border-white/10 bg-neutral-950/95 text-white"
+                : "border-black/10 bg-white/95"
+            }`}
+          >
+            {NAV_LINKS.map(({ label, to, isHash }, index) =>
+              isHash ? (
+                <a
+                  key={label}
+                  ref={index === 0 ? firstLinkRef : undefined}
+                  href={to}
+                  onClick={(event) => handleHashClick(event, to)}
+                  className="mobile-overlay-link"
+                  style={{ transitionDelay: `${100 + index * 100}ms` }}
+                >
+                  {label}
+                </a>
+              ) : (
+                <Link
+                  key={label}
+                  ref={index === 0 ? firstLinkRef : undefined}
+                  to={to}
+                  onClick={() => closeMenu()}
+                  className="mobile-overlay-link"
+                  style={{ transitionDelay: `${100 + index * 100}ms` }}
+                >
+                  {label}
+                </Link>
+              )
+            )}
+            <div className="mt-8 border-t border-border pt-8">
+              <a
+                href={waLink(WHATSAPP_MESSAGE)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary-trama group w-full justify-center"
+              >
+                <span>Contar mi proyecto</span>
+              </a>
+            </div>
+          </div>
+        )}
       </header>
 
       {isOpen && (

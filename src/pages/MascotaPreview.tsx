@@ -1,4 +1,3 @@
-
 import MascotaTrama from '@/components/MascotaTrama'
 
 const MascotaPreview = () => {

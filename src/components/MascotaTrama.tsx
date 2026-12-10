@@ -17,6 +17,7 @@ import { lookTarget, TURN_TIME } from '@/ui/gaze'
 
 interface MascotaTramaProps {
   size?: number
+  disableIntroOnMobile?: boolean
 }
 
 const VB = DEMI_VIEWBOX
@@ -37,7 +38,8 @@ const BLASE_DURATION = 0.85
 type ExpressionId = 'surpris' | 'colere' | 'blase'
 
 export default function MascotaTrama({
-  size = 320
+  size = 320,
+  disableIntroOnMobile = false
 }: MascotaTramaProps) {
   const reactId = useId()
   const uid = `trama-bot-${reactId.replace(/:/g, '')}`
@@ -49,7 +51,7 @@ export default function MascotaTrama({
   if (!engineRef.current) {
     engineRef.current = new BotEngine(
       R,
-      'orbit',
+      disableIntroOnMobile ? 'idle' : 'orbit',
       SHAPE,
       SURPRISED
     )
@@ -66,7 +68,16 @@ export default function MascotaTrama({
     let last = 0
     let clock = 0
 
-    let orbitFinished = false
+    const startsInIdle =
+      disableIntroOnMobile &&
+      window.matchMedia('(max-width: 767px)').matches
+
+    let orbitFinished = startsInIdle
+
+    if (disableIntroOnMobile && !startsInIdle) {
+      engine.setState('orbit', clock)
+      setFrame(engine.sample(clock))
+    }
 
     let pointer: { x: number; y: number } | null = null
 
@@ -245,7 +256,7 @@ export default function MascotaTrama({
       cancelAnimationFrame(raf)
       window.removeEventListener('pointermove', onPointerMove)
     }
-  }, [engine])
+  }, [disableIntroOnMobile, engine])
 
   function renderDot(
     dot: BotFrame['dots'][number],

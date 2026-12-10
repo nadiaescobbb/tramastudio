@@ -4,35 +4,33 @@ import { Reveal } from "@/components/Reveal";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
-import { waLink } from "@/data/projects";
+import { homeProjects, waLink } from "@/data/projects";
 import Metodologia from "@/components/Metodologia";
 import { ServicesStack } from "@/components/ServicesStack";
 import { setSeo } from "@/lib/seo";
-import { ArrowUpRight } from "lucide-react";
 import { ProjectCard } from "@/components/ProjectCard";
-import { projects } from "@/data/projects";
 import MascotaTrama from "@/components/MascotaTrama";
 
 const FAQS = [
   {
     q: "¿Qué tipo de proyectos hacen?",
-    body: "Sitios web, tiendas online, catálogos, sistemas internos y apps. Si lo tuyo no entra en esa lista, contanos y te decimos si lo hacemos.",
+    body: "Diseñamos y desarrollamos sitios web, tiendas online, catálogos, aplicaciones y herramientas para negocios. También podemos ayudarte a definir y diseñar un proyecto antes de empezar a programarlo.",
   },
   {
     q: "¿Tengo que tener definida la idea?",
-    body: "No. Te ayudamos a definir qué problema resolver y qué conviene construir.",
+    body: "No. Podés contarnos qué necesitás resolver, aunque todavía no sepas exactamente qué construir. Te ayudamos a ordenar la idea y definir por dónde empezar.",
   },
   {
     q: "¿Ustedes diseñan y desarrollan?",
-    body: "Las dos cosas, y las hacemos juntas. No hay traspaso entre quien diseña y quien programa, así que lo que se diseña es lo que después se construye.",
+    body: "Sí. Me encargo del diseño y del desarrollo del proyecto, desde la organización inicial hasta la programación. Si ya tenés un diseño, también puedo trabajar directamente sobre su implementación.",
   },
   {
     q: "¿Trabajan con empresas o también con emprendedores?",
-    body: "Con los dos: negocios que ya funcionan, profesionales independientes y gente que recién arranca. Contanos en qué punto estás y vemos qué tiene sentido hacer ahora.",
+    body: "Trabajo con negocios, empresas, profesionales independientes y emprendimientos. Cada proyecto se organiza según lo que necesitás y el alcance que tenga.",
   },
   {
     q: "¿Qué pasa si no sé cuánto cuesta mi proyecto?",
-    body: "Es lo más común. Nos contás qué necesitás y te respondemos con un rango estimado y los pasos que haríamos, antes de que decidas nada.",
+    body: "Es normal no tener un presupuesto definido al principio. Primero necesito entender qué querés hacer y qué necesitás resolver. Después te envío una propuesta con el alcance, los tiempos y el precio para que puedas evaluarla antes de decidir.",
   },
 ];
 
@@ -63,85 +61,82 @@ const Index = () => {
       <Nav />
 
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <section className="hero-start relative flex min-h-[100svh] flex-col overflow-x-clip pt-24 sm:pt-28">
+      <section className="hero-start relative flex min-h-[100svh] flex-col overflow-x-clip pt-20 pb-12">
         <div className="hm-inner">
           {/* Mismo contenedor que el resto de la página: el borde izquierdo queda alineado */}
-          <div className="container-trama relative z-10">
-            <div className="max-w-[620px]">
-              <h1 className="font-heading font-medium leading-[1.02] tracking-tight text-foreground [font-size:clamp(44px,4.4vw,64px)]">
+          <div className="container-trama hero-content-layout relative z-10">
+            <div className="max-w-[576px] heytrama-visual-scope heytrama-home-hero-copy">
+              <h1 className="font-heading font-medium leading-[1.08] tracking-tight text-foreground [font-size:clamp(26px,5.4vw,64px)]">
                 <span
                   className="block animate-reading-text lg:whitespace-nowrap"
-                  style={{ animationDelay: "100ms" }}
+                  style={{ animationDelay: "0ms" }}
                 >
                   primero entendemos
                 </span>
                 <span
                   className="block animate-reading-text lg:whitespace-nowrap"
-                  style={{ animationDelay: "180ms" }}
+                  style={{ animationDelay: "20ms" }}
                 >
                   el problema.
                 </span>
                 <span
                   className="block animate-reading-text lg:whitespace-nowrap"
-                  style={{ animationDelay: "260ms" }}
+                  style={{ animationDelay: "40ms" }}
                 >
                   después lo diseñamos
                 </span>
                 <span
                   className="block animate-reading-text lg:whitespace-nowrap"
-                  style={{ animationDelay: "340ms" }}
+                  style={{ animationDelay: "60ms" }}
                 >
                   y lo programamos.
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-[480px] font-sans text-lg leading-relaxed text-muted [text-wrap:balance] md:text-xl">
-                Hacemos sitios web, tiendas online y sistemas para negocios y
-                profesionales de Argentina.
-              </p>
+              <div className="hero-copy-bottom">
+                <p className="mt-7 max-w-[448px] font-sans text-[14px] leading-relaxed text-muted [text-wrap:balance] sm:text-lg md:mt-8">
+                  Trabajamos con negocios y profesionales para definir, diseñar y
+                  desarrollar sitios web y herramientas digitales que respondan a
+                  lo que necesitan.
+                </p>
 
-              {/* CTAs: sin cambios */}
-              <div
-                className="flex flex-col items-start gap-5 pt-6 sm:flex-row sm:items-center sm:gap-8 sm:pt-8 animate-reading-text"
-                style={{ animationDelay: "480ms" }}
-              >
-                <a
-                  href={waLink(
-                    "Hola, vi HeyTrama y quiero contarte sobre mi proyecto."
-                  )}
-                  className="hero-primary-cta group text-sm sm:text-base px-7 py-4"
+                {/* CTAs: sin cambios */}
+                <div
+                  className="flex flex-col items-start gap-5 pt-8 sm:flex-row sm:items-center sm:gap-8 sm:pt-10 animate-reading-text"
+                  style={{ animationDelay: "80ms" }}
                 >
-                  <span>Contar mi proyecto</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </a>
+                  <a
+                    href={waLink(
+                      "Hola, vi HeyTrama y quiero contarte sobre mi proyecto."
+                    )}
+                    className="hero-primary-cta group px-7 py-4 text-[clamp(12px,3.8vw,14px)] sm:text-sm md:text-base"
+                  >
+                    <span>Contar mi proyecto</span>
+                  </a>
 
-                <Link
-                  to="/proyectos"
-                  className="group inline-flex items-center gap-2 py-2 font-sans text-[15px] md:text-base font-medium tracking-[0.01em] text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-                >
-                  <span className="relative py-1">
-                    Ver proyectos
-                    <span
-                      className="absolute inset-x-0 bottom-0 h-px bg-current opacity-30"
-                      aria-hidden="true"
-                    />
-                    <span
-                      className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-current transition-transform [transition-duration:250ms] [transition-timing-function:var(--ease-standard)] group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
-                      aria-hidden="true"
-                    />
-                  </span>
-                  <ArrowUpRight
-                    className="h-4 w-4 transition-transform [transition-duration:250ms] [transition-timing-function:var(--ease-standard)] group-hover:translate-x-1 group-hover:-translate-y-1 group-focus-visible:translate-x-1 group-focus-visible:-translate-y-1 motion-reduce:transition-none"
-                    aria-hidden="true"
-                  />
-                </Link>
+                  <Link
+                    to="/proyectos"
+                    className="group inline-flex items-center gap-2 py-2 font-sans text-[15px] md:text-base font-medium tracking-[0.01em] text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                  >
+                    <span className="relative py-1">
+                      Ver proyectos
+                      <span
+                        className="absolute inset-x-0 bottom-0 h-px bg-current opacity-30"
+                        aria-hidden="true"
+                      />
+                      <span
+                        className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-current transition-transform [transition-duration:250ms] [transition-timing-function:var(--ease-standard)] group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Nueva mascota animada */}
-          <div className="hm-host" aria-hidden="true">
-            <MascotaTrama size={600} />
+            <div className="hm-host" aria-hidden="true">
+              <MascotaTrama size={600} disableIntroOnMobile />
+            </div>
           </div>
         </div>
       </section>
@@ -154,23 +149,29 @@ const Index = () => {
 
       {/* ── PROYECTOS ───────────────────────────────────────────── */}
       <section
-        className="bg-[#050505] py-20 text-[#FFFBF5] md:py-28"
+        className="bg-[var(--heytrama-charcoal)] py-20 text-[var(--heytrama-bone)] md:py-28 heytrama-visual-scope"
         id="proyectos"
       >
         <div className="container-trama">
-          <div className="mb-12 md:mb-16">
+          <div className="mb-12 flex flex-col gap-5 md:mb-16 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="font-mono text-micro font-medium uppercase tracking-[0.01em] text-[#FFFBF5]">
+              <p className="font-mono text-micro font-medium uppercase tracking-[0.01em] text-[var(--heytrama-bone)]">
                 TRABAJO SELECCIONADO
               </p>
-              <h2 className="mt-4 font-heading text-4xl font-normal tracking-tight text-[#FFFBF5] sm:text-5xl">
+              <h2 className="mt-4 font-heading text-4xl font-normal tracking-tight text-[var(--heytrama-bone)] sm:text-5xl">
                 Proyectos
               </h2>
             </div>
+            <Link
+              to="/proyectos"
+              className="inline-flex items-center gap-2 py-2 font-sans text-[15px] font-medium text-[var(--heytrama-bone)] transition-opacity hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--heytrama-bone)] md:text-base"
+            >
+              Ver todos los proyectos
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8">
-            {projects.slice(0, 3).map((project, index) => (
+            {homeProjects.map((project, index) => (
               <ProjectCard
                 key={project.slug}
                 project={project}
@@ -178,29 +179,16 @@ const Index = () => {
               />
             ))}
           </div>
-
-          <div className="mt-12 flex justify-center md:mt-16">
-            <Link
-              to="/proyectos"
-              className="group inline-flex items-center gap-2 rounded-full border border-white/60 px-6 py-3 font-sans text-[15px] font-medium tracking-[0.01em] text-white transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:text-base"
-            >
-              Ver todos los proyectos
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
         </div>
       </section>
 
       {/* ── PREGUNTAS FRECUENTES ─────────────────────────────────── */}
       <section
-        className="relative py-20 md:py-28 bg-background"
+        className="relative py-20 md:py-28 bg-[var(--heytrama-bone)] heytrama-visual-scope"
         id="preguntas"
       >
         {/* Fondo sutil */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none heytrama-decorative-background">
           <div
             className="w-full h-full bg-cover bg-center opacity-20 mix-blend-multiply blur-[20px] [mask-image:linear-gradient(to_bottom,transparent_0%,black_20%,black_80%,transparent_100%)]"
             style={{ backgroundImage: "url('/faq-.avif')" }}
@@ -210,7 +198,7 @@ const Index = () => {
 
         <div className="relative z-10 mx-auto w-full max-w-[720px] px-6">
           <Reveal>
-            <div className="font-sans text-[15px] md:text-sm font-medium uppercase tracking-[0.01em] text-[#B04A2A]">
+            <div className="font-sans text-[15px] md:text-sm font-medium uppercase tracking-[0.01em] text-[var(--heytrama-charcoal)]">
               PREGUNTAS FRECUENTES
             </div>
           </Reveal>
@@ -238,30 +226,30 @@ const Index = () => {
                       aria-expanded={isOpen}
                       aria-controls={contentId}
                       onClick={() => setOpenFaq(isOpen ? null : i)}
-                      className="w-full flex items-center justify-between py-6 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--editorial-accent))] rounded-sm transition-colors"
+                      className="w-full flex items-center justify-between py-6 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--heytrama-charcoal)] rounded-sm transition-colors"
                     >
                       <div className="flex items-baseline gap-4 md:gap-6">
-                        <span className="w-12 flex-shrink-0 font-heading text-[40px] font-normal leading-none text-[#C45A3A]">
+                        <span className="w-12 flex-shrink-0 font-heading text-[40px] font-normal leading-none text-[var(--heytrama-neutral-600)]">
                           {formattedIndex}
                         </span>
 
                         <h3
                           className={`font-heading text-xl md:text-2xl tracking-tight font-medium transition-colors duration-300 ${
                             isOpen
-                              ? "text-[hsl(var(--editorial-accent))]"
-                              : "text-foreground group-hover:text-[hsl(var(--editorial-accent))]"
+                              ? "text-[var(--heytrama-charcoal)]"
+                              : "text-foreground group-hover:text-[var(--heytrama-charcoal)] group-focus-visible:text-[var(--heytrama-charcoal)]"
                           }`}
                         >
                           {item.q}
                         </h3>
                       </div>
 
-                      <ArrowUpRight
-                        className="h-5 w-5 transition-transform duration-300 flex-shrink-0 ml-4 text-foreground/70 group-hover:text-[hsl(var(--editorial-accent))]"
-                        style={{
-                          transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
-                        }}
-                      />
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex h-5 w-5 flex-shrink-0 items-center justify-center ml-4 font-sans text-xl font-light leading-none text-foreground/70 group-hover:text-[var(--heytrama-charcoal)] group-focus-visible:text-[var(--heytrama-charcoal)]"
+                      >
+                        {isOpen ? "−" : "+"}
+                      </span>
                     </button>
 
                     <div
@@ -293,11 +281,11 @@ const Index = () => {
 
       {/* ── CONTACTO ─────────────────────────────────────────────── */}
       <section
-        className="relative py-20 md:py-28 bg-background"
+        className="relative py-20 md:py-28 bg-[var(--heytrama-bone)] heytrama-visual-scope"
         id="contacto"
       >
         {/* Fondos adaptativos */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none heytrama-decorative-background">
           <div
             className="w-full h-full bg-cover bg-center opacity-25 mix-blend-multiply blur-[15px] [mask-image:linear-gradient(to_bottom,transparent_0%,black_25%,black_100%)] md:hidden"
             style={{ backgroundImage: "url('/contact-portrait.avif')" }}
@@ -313,22 +301,27 @@ const Index = () => {
         <div className="relative z-10 mx-auto w-full max-w-[720px] px-6">
           <Reveal>
             <div className="mb-8">
-              <span className="font-sans text-micro font-medium uppercase text-[#B04A2A]">
+              <span className="font-sans text-micro font-medium uppercase text-[var(--heytrama-charcoal)]">
                 CONTACTO
               </span>
               <h2 className="h-section mt-4 leading-tight font-normal">
                 Contanos qué necesitás resolver.
               </h2>
+              <p className="mt-5 text-base leading-relaxed text-foreground/80">
+                Completá el formulario y me pondré en contacto para conocer
+                mejor tu proyecto.
+              </p>
             </div>
           </Reveal>
 
           <Reveal delay={150}>
             <ContactForm />
           </Reveal>
+
         </div>
       </section>
 
-      <Footer showIntro={false} />
+      <Footer editorialHome />
     </div>
   );
 };
